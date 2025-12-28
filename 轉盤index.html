@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 開運關鍵字轉盤</title>
+    <style>
+        /* --- 這裡可以調整設定 --- */
+        :root {
+            --spin-speed: 0.2s; /* 轉一圈的速度：數字越小越快 */
+            --bg-color: #f5f0e6; /* 背景色 */
+            --center-text: "2026\n宇宙訊息"; /* 中心文字 */
+            --pointer-color: #D93025; /* 指針顏色：正紅色，最顯眼 */
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            font-family: "Microsoft JhengHei", sans-serif;
+            overflow: hidden;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 90vw;
+            height: 90vw;
+            max-width: 500px;
+            max-height: 500px;
+            border-radius: 50%;
+            border: 5px solid #d4af37; /* 金色邊框 */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        /* 🔥 新增：正上方的紅色指針 🔥 */
+        .pointer {
+            position: absolute;
+            top: -25px; /* 讓它突出一點點 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            /* 用 CSS 畫出倒三角形 */
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid var(--pointer-color);
+            z-index: 20; /* 確保它壓在轉盤上面 */
+            filter: drop-shadow(0 4px 2px rgba(0,0,0,0.3)); /* 加一點陰影更有立體感 */
+        }
+
+        /* 轉盤本體 */
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background: conic-gradient(
+                #E6B33D 0% 5%,   #C76E49 5% 10%,  #899C88 10% 15%, #D4AF37 15% 20%,
+                #E6B33D 20% 25%, #C76E49 25% 30%, #899C88 30% 35%, #D4AF37 35% 40%,
+                #E6B33D 40% 45%, #C76E49 45% 50%, #899C88 50% 55%, #D4AF37 55% 60%,
+                #E6B33D 60% 65%, #C76E49 65% 70%, #899C88 70% 75%, #D4AF37 75% 80%,
+                #E6B33D 80% 85%, #C76E49 85% 90%, #899C88 90% 95%, #D4AF37 95% 100%
+            );
+            animation: spin var(--spin-speed) linear infinite;
+        }
+
+        /* 關鍵字文字設定 */
+        .segment {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50%;
+            height: 20px;
+            transform-origin: 0% 50%;
+            text-align: right;
+            padding-right: 35px;
+            box-sizing: border-box;
+            font-weight: bold;
+            font-size: 16px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+
+        /* 中心裝飾圓圈 */
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25%;
+            height: 25%;
+            background: #fff;
+            border: 4px solid #d4af37;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 14px;
+            white-space: pre-line;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .center-circle::after {
+             content: var(--center-text);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wheel-container">
+        <div class="pointer"></div>
+        
+        <div class="wheel" id="wheelSegments">
+            </div>
+        <div class="center-circle"></div>
+    </div>
+
+    <script>
+        // 關鍵字清單 (高顯化、高財富、1個健康)
+        const keywords = [
+            "財富自由", "身心安頓", "顯化成功", "遇見貴人",
+            "副業大發", "荷包滿滿", "心想事成", "存款翻倍",
+            "投資獲利", "頻率校準", "正財大旺", "事業飛昇",
+            "水逆退散", "靈感爆發", "關係和諧", "被動收入",
+            "找到熱愛", "自信提升", "好運連結", "顯化奇蹟"
+        ];
+
+        const wheel = document.getElementById('wheelSegments');
+        const segmentAngle = 360 / keywords.length;
+
+        keywords.forEach((word, index) => {
+            const segment = document.createElement('div');
+            segment.className = 'segment';
+            // 修正角度：+90度是為了讓文字起始點對齊上方指針
+            const angle = segmentAngle * index + (segmentAngle / 2) + 90;
+            segment.style.transform = `rotate(${angle}deg) translate(0, -50%)`;
+            segment.innerText = word;
+            wheel.appendChild(segment);
+        });
+    </script>
+
+</body>
+</html>
